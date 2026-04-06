@@ -1,0 +1,171 @@
+/* 🌸 SOFT PURPLE BACKGROUND */
+.feedback-wrapper {
+  min-height: 100vh;
+  width: 100%;
+  padding: 40px;
+  box-sizing: border-box;
+
+  background: linear-gradient(135deg, #a18cd1, #fbc2eb);
+  color: #2c2c54;
+
+  overflow-y: auto;
+  font-family: "Poppins", sans-serif;
+}
+
+/* ✨ TITLES */
+.title {
+  text-align: center;
+  font-size: 38px;
+  margin-bottom: 25px;
+  font-weight: 700;
+  color: #4b2e83;
+}
+
+/* 📊 CHART GRID */
+.charts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 25px;
+  margin-bottom: 40px;
+}
+
+/* 📦 CHART BOX */
+.chart-box {
+  background: rgba(255, 255, 255, 0.6);
+  padding: 20px;
+  border-radius: 20px;
+
+  backdrop-filter: blur(10px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+
+  transition: 0.3s ease;
+}
+
+.chart-box:hover {
+  transform: translateY(-5px);
+}
+
+/* 🧾 FEEDBACK GRID */
+.feedback-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 25px;
+}
+
+/* 💎 FEEDBACK CARD */
+.feedback-card {
+  background: rgba(255,255,255,0.7);
+  padding: 20px;
+  border-radius: 18px;
+
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+
+  transition: 0.3s ease;
+}
+
+.feedback-card:hover {
+  transform: translateY(-6px);
+}
+
+/* 🧑 STUDENT NAME */
+.feedback-card h2 {
+  font-size: 20px;
+  margin-bottom: 5px;
+  color: #4b2e83;
+}
+
+/* 🆔 REG */
+.reg {
+  font-size: 14px;
+  color: #555;
+}
+
+/* 💬 MESSAGE */
+.msg {
+  background: #f3e8ff;
+  padding: 12px;
+  border-radius: 12px;
+  margin: 15px 0;
+  font-size: 14px;
+  color: #333;
+}
+
+/* 📅 DATE */
+.date {
+  font-size: 13px;
+  color: #666;
+}
+
+/* 🔥 STATUS */
+.status {
+  padding: 6px 14px;
+  border-radius: 20px;
+  display: inline-block;
+  font-weight: bold;
+  margin-top: 8px;
+  font-size: 13px;
+}
+
+.status.pending {
+  background: #fff3cd;
+  color: #856404;
+}
+
+.status.resolved {
+  background: #d4edda;
+  color: #155724;
+}
+
+/* ✍️ REPLY */
+.reply-container textarea {
+  width: 100%;
+  min-height: 80px;
+  border-radius: 12px;
+  padding: 12px;
+  border: 1px solid #ddd;
+  outline: none;
+  margin-top: 10px;
+}
+
+/* 🚀 BUTTON */
+.reply-container button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 8px;
+
+  background: linear-gradient(135deg, #6a11cb, #8e2de2);
+  border-radius: 12px;
+  border: none;
+
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+
+  transition: 0.3s ease;
+}
+
+.reply-container button:hover {
+  transform: scale(1.05);
+}
+
+/* 💬 ADMIN REPLY */
+.reply-box {
+  background: #ede7f6;
+  padding: 10px;
+  border-radius: 10px;
+  margin-top: 12px;
+  font-size: 14px;
+  color: #333;
+}
+
+/* ✨ ANIMATION */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

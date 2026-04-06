@@ -1,0 +1,86 @@
+/* PAGE BACKGROUND */
+.projects-page {
+  min-height: 100vh;
+  padding: 2rem;
+  text-align: center;
+
+  background: linear-gradient(135deg, #ede9fe, #f5f3ff);
+  color: #312e81;
+
+  font-family: "Poppins", sans-serif;
+}
+
+/* TITLE */
+.projects-title {
+  font-size: 2.5rem;
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+}
+
+.projects-subtitle {
+  font-size: 1.1rem;
+  margin-bottom: 2rem;
+  color: #6b7280;
+}
+
+/* GRID */
+.projects-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+/* CARD */
+.project-card {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 16px;
+  text-align: left;
+
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.project-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+}
+
+/* TEXT */
+.project-card h2 {
+  font-size: 1.4rem;
+  color: #4338ca;
+}
+
+.project-card p {
+  color: #4b5563;
+  margin: 10px 0;
+}
+
+/* TECH BADGE */
+.tech-stack {
+  margin-bottom: 10px;
+}
+
+.tech-badge {
+  background: #ddd6fe;
+  color: #5b21b6;
+  padding: 5px 10px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+/* PROGRESS */
+.progress {
+  font-size: 0.9rem;
+  color: #16a34a;
+  margin-top: 5px;
+}
+
+/* STATUS */
+.status {
+  font-size: 0.9rem;
+  color: #f97316;
+}

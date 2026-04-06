@@ -1,0 +1,196 @@
+/* PAGE BACKGROUND */
+.projects-wrapper {
+  min-height: 100vh;
+  padding: 40px;
+
+  /* 🌸 SOFT PURPLE BACKGROUND */
+  background: linear-gradient(135deg, #ede9fe, #c4b5fd);
+
+  border-radius: 20px;
+  animation: fadeIn 0.5s ease-in-out;
+  color: #2c2c54;
+}
+
+/* TITLE */
+.title {
+  text-align: center;
+  font-size: 42px;
+  font-weight: bold;
+  margin-bottom: 25px;
+
+  /* ✨ gradient text */
+  background: linear-gradient(90deg, #6a11cb, #8e2de2);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ADD BUTTON */
+.add-btn {
+  display: block;
+  margin: 0 auto 25px;
+  padding: 10px 24px;
+
+  background: linear-gradient(135deg, #a78bfa, #7c3aed);
+  color: white;
+
+  border: none;
+  border-radius: 14px;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+/* GRID */
+.projects-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+  justify-content: center;
+}
+
+/* PROJECT CARD */
+.project-card {
+  background: linear-gradient(135deg, #ffffff, #f3e8ff);
+
+  width: 320px;
+  padding: 20px;
+  border-radius: 18px;
+
+  color: #2c2c54;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+  transition: 0.3s;
+}
+
+.project-card:hover {
+  transform: translateY(-10px);
+}
+
+/* CATEGORY BADGE */
+.category {
+  background: #8b5cf6;
+  color: white;
+  padding: 5px 12px;
+  border-radius: 10px;
+  font-size: 12px;
+}
+
+/* DESCRIPTION */
+.desc {
+  margin: 8px 0;
+  font-size: 14px;
+}
+
+/* META */
+.meta {
+  font-size: 14px;
+  margin-bottom: 10px;
+  color: #4b5563;
+}
+
+/* PROGRESS BAR */
+.progress-bar {
+  width: 100%;
+  height: 10px;
+  background: rgba(139, 92, 246, 0.2);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+
+  /* 🌸 purple gradient */
+  background: linear-gradient(90deg, #8b5cf6, #6d28d9);
+}
+
+/* STATUS */
+.status {
+  font-weight: bold;
+  margin-top: 10px;
+  color: #7c3aed;
+}
+
+/* ACTION BUTTONS */
+.card-actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 15px;
+}
+
+.edit-btn {
+  background: #8b5cf6;
+  border: none;
+  padding: 8px 14px;
+  color: white;
+  border-radius: 10px;
+}
+
+.delete-btn {
+  background: #ef4444;
+  border: none;
+  padding: 8px 14px;
+  color: white;
+  border-radius: 10px;
+}
+
+/* MODAL */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-box {
+  background: white;
+  padding: 25px;
+  border-radius: 18px;
+  width: 420px;
+  color: #333;
+
+  animation: fadeZoom 0.3s;
+}
+
+.modal-box input,
+.modal-box textarea,
+.modal-box select {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  margin-top: 10px;
+}
+
+/* MODAL BUTTONS */
+.modal-actions {
+  text-align: right;
+  margin-top: 15px;
+}
+
+.save-btn {
+  background: #8b5cf6;
+  padding: 10px 20px;
+  color: white;
+  border-radius: 12px;
+  border: none;
+}
+
+.cancel-btn {
+  background: #e5e7eb;
+  padding: 10px 20px;
+  color: black;
+  border-radius: 12px;
+  border: none;
+}
+
+/* ANIMATIONS */
+@keyframes fadeZoom {
+  from { transform: scale(0.7); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

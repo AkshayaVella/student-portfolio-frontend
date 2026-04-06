@@ -1,0 +1,45 @@
+/* PAGE BACKGROUND */
+.timeline-wrapper {
+  min-height: 100vh;
+  padding: 40px;
+
+  /* 🌸 SOFT PURPLE BACKGROUND */
+  background: linear-gradient(135deg, #ede9fe, #c4b5fd);
+
+  border-radius: 20px;
+  animation: fadeIn 0.4s ease-in-out;
+  color: #2c2c54;
+}
+
+/* TITLE */
+.title {
+  text-align: center;
+  font-size: 42px;
+  margin-bottom: 30px;
+  font-weight: bold;
+
+  /* ✨ gradient text */
+  background: linear-gradient(90deg, #6a11cb, #8e2de2);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* CHART CONTAINER */
+.chart-box {
+  width: 80%;
+  margin: auto;
+
+  /* 🌸 soft glass card */
+  background: linear-gradient(135deg, #ffffff, #f3e8ff);
+
+  padding: 30px;
+  border-radius: 14px;
+
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+/* ANIMATION */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}

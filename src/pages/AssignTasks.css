@@ -1,0 +1,169 @@
+/* PAGE BACKGROUND */
+.tasks-wrapper {
+  min-height: 100vh;
+  padding: 40px;
+
+  /* 🌸 SOFT PURPLE BACKGROUND */
+  background: linear-gradient(135deg, #ede9fe, #c4b5fd);
+
+  border-radius: 15px;
+  animation: fadeIn 0.5s ease-in-out;
+  color: #2c2c54;
+}
+
+/* TITLE */
+.title {
+  text-align: center;
+  font-size: 42px;
+  margin-bottom: 20px;
+  font-weight: bold;
+
+  /* ✨ Gradient text */
+  background: linear-gradient(90deg, #6a11cb, #8e2de2);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ADD BUTTON */
+.add-task-btn {
+  display: block;
+  margin: 10px auto 30px;
+  padding: 12px 25px;
+
+  background: linear-gradient(135deg, #a78bfa, #7c3aed);
+  color: white;
+
+  border-radius: 14px;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+/* GRID */
+.tasks-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 25px;
+}
+
+/* TASK CARD */
+.task-card {
+  width: 300px;
+
+  /* 🌸 Soft purple card */
+  background: linear-gradient(135deg, #ffffff, #f3e8ff);
+
+  padding: 20px;
+  color: #2c2c54;
+  border-radius: 18px;
+
+  box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+  transition: 0.3s;
+}
+
+.task-card:hover {
+  transform: translateY(-10px);
+}
+
+/* DESCRIPTION */
+.desc {
+  font-size: 14px;
+  margin: 10px 0;
+}
+
+/* META INFO */
+.meta {
+  font-size: 14px;
+  margin: 3px 0;
+  color: #4b5563;
+}
+
+/* STATUS */
+.status {
+  font-weight: bold;
+  color: #7c3aed;
+}
+
+/* FOOTER */
+.task-footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 12px;
+}
+
+/* BUTTONS */
+.edit-btn {
+  background: #8b5cf6;
+  color: white;
+  padding: 7px 14px;
+  border-radius: 8px;
+  border: none;
+}
+
+.delete-btn {
+  background: #ef4444;
+  color: white;
+  padding: 7px 14px;
+  border-radius: 8px;
+  border: none;
+}
+
+/* MODAL */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.65);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-box {
+  width: 400px;
+  padding: 25px;
+
+  background: #ffffff;
+  border-radius: 18px;
+
+  animation: fadeIn 0.3s;
+}
+
+.modal-box input,
+.modal-box textarea,
+.modal-box select {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+
+  border-radius: 10px;
+  border: 1px solid #ddd;
+}
+
+/* MODAL BUTTONS */
+.modal-actions {
+  margin-top: 15px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.save-btn {
+  padding: 10px 20px;
+  background: #8b5cf6;
+  color: white;
+  border-radius: 10px;
+  border: none;
+}
+
+.cancel-btn {
+  padding: 10px 20px;
+  background: #e5e7eb;
+  border-radius: 10px;
+  border: none;
+}
+
+/* ANIMATION */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px);}
+  to { opacity: 1; transform: translateY(0);}
+}

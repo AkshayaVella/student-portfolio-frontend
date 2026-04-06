@@ -1,0 +1,100 @@
+\/* 🌸 MAIN CONTAINER */
+.progress-container {
+  width: 95%;
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 20px;
+  font-family: "Segoe UI", sans-serif;
+
+  background: linear-gradient(135deg, #ede9fe, #f5f3ff);
+  border-radius: 12px;
+}
+
+/* ---------- HEADER ---------- */
+.progress-header {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+/* ✅ FIXED TITLE (VISIBLE + GRADIENT) */
+.progress-header h1 {
+  font-size: 34px;
+  margin-bottom: 10px;
+  font-weight: bold;
+
+  background: linear-gradient(90deg, #6a11cb, #8e2de2);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* SUBTITLE */
+.subtitle {
+  color: #4b5563;
+  font-size: 16px;
+}
+
+/* ---------- SUMMARY CARD ---------- */
+.progress-summary {
+  background: linear-gradient(135deg, #8b5cf6, #6366f1);
+  color: white;
+  padding: 20px;
+  border-radius: 12px;
+  text-align: center;
+  margin-bottom: 30px;
+
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.progress-summary .highlight {
+  font-weight: bold;
+  font-size: 22px;
+  color: #facc15;
+}
+
+/* ---------- CHARTS (STACKED) ---------- */
+.charts-container {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  margin-bottom: 30px;
+}
+
+/* ---------- CHART CARD (SMALL + CENTERED) ---------- */
+.chart-card {
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 14px;
+
+  width: 80%;
+  max-width: 700px;
+  margin: 0 auto;
+
+  min-height: 350px;
+
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.chart-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.15);
+}
+
+.chart-card h2 {
+  margin-bottom: 15px;
+  font-size: 20px;
+  color: #5b21b6;
+}
+
+/* ---------- MOTIVATION BOX ---------- */
+.motivation-box {
+  background: #f3e8ff;
+  border-left: 6px solid #7c3aed;
+
+  padding: 20px;
+  border-radius: 10px;
+  font-style: italic;
+
+  box-shadow: 0px 3px 8px rgba(0, 0, 0, 0.05);
+  color: #2c2c54;
+}

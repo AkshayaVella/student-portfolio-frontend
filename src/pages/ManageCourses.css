@@ -1,0 +1,198 @@
+/* PAGE BACKGROUND */
+.courses-wrapper {
+  min-height: 100vh;
+  padding: 40px;
+
+  /* 🌸 SOFT PURPLE BACKGROUND */
+  background: linear-gradient(135deg, #ede9fe, #c4b5fd);
+
+  color: #2c2c54;
+  animation: fadeIn 0.5s ease-in-out;
+  border-radius: 18px;
+}
+
+/* TITLE */
+.title {
+  text-align: center;
+  font-size: 42px;
+  font-weight: bold;
+  margin-bottom: 20px;
+
+  /* ✨ gradient text */
+  background: linear-gradient(90deg, #6a11cb, #8e2de2);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* SEARCH BAR */
+.search-input {
+  display: block;
+  width: 60%;
+  margin: 0 auto 25px;
+  padding: 12px 18px;
+  border-radius: 14px;
+  border: none;
+  font-size: 16px;
+
+  background: #f5f3ff;
+}
+
+/* GRID */
+.courses-grid {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 25px;
+}
+
+/* COURSE CARD */
+.course-card {
+  width: 300px;
+
+  /* 🌸 soft purple card */
+  background: linear-gradient(135deg, #ffffff, #f3e8ff);
+
+  padding: 20px;
+  border-radius: 18px;
+  color: #2c2c54;
+
+  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+  transition: 0.3s;
+}
+
+.course-card:hover {
+  transform: scale(1.05);
+}
+
+/* CODE */
+.course-code {
+  background: #8b5cf6;
+  color: white;
+  padding: 5px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+}
+
+/* DETAILS */
+.category,
+.level {
+  margin-top: 5px;
+  font-size: 14px;
+  color: #4b5563;
+}
+
+.desc {
+  margin-top: 10px;
+  font-size: 15px;
+}
+
+/* FOOTER */
+.course-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 15px;
+}
+
+/* BUTTONS */
+.edit-btn {
+  background: #8b5cf6;
+  color: white;
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: none;
+}
+
+.delete-btn {
+  background: #ef4444;
+  color: white;
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: none;
+}
+
+/* ADD COURSE BUTTON */
+.add-course-btn {
+  display: block;
+  margin: 30px auto;
+  padding: 12px 25px;
+  font-size: 18px;
+  border-radius: 16px;
+  border: none;
+
+  background: linear-gradient(135deg, #a78bfa, #7c3aed);
+  color: white;
+}
+
+/* MODAL */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-box {
+  width: 400px;
+
+  background: #ffffff;
+  padding: 25px;
+  border-radius: 18px;
+
+  animation: fadeIn 0.3s;
+}
+
+.modal-box input,
+.modal-box textarea {
+  width: 100%;
+  padding: 10px;
+  margin-top: 10px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+}
+
+/* MODAL BUTTONS */
+.modal-actions {
+  margin-top: 15px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.save-btn {
+  background: #8b5cf6;
+  padding: 8px 15px;
+  border-radius: 10px;
+  color: white;
+  border: none;
+}
+
+.cancel-btn {
+  background: #e5e7eb;
+  padding: 8px 15px;
+  border-radius: 10px;
+  color: black;
+  border: none;
+}
+
+/* TOAST */
+.toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+
+  background: #7c3aed;
+  padding: 12px 20px;
+  color: white;
+  border-radius: 10px;
+
+  animation: fadeIn 0.3s;
+}
+
+/* ANIMATION */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px);}
+  to { opacity: 1; transform: translateY(0);}
+}
