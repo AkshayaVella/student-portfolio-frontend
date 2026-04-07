@@ -16,18 +16,39 @@ function ProjectTimeline() {
   const [projects, setProjects] = useState([]);
 
   useEffect(() => {
-    fetch("http://localhost:8081/api/manage-projects")
-      .then((res) => res.json())
-      .then((data) => setProjects(data))
-      .catch((err) => console.error(err));
+    fetchProjects();
   }, []);
 
-  const data = {
-    labels: projects.map((p) => p.title),
+  const fetchProjects = async () => {
+    try {
+      const res = await fetch("http://localhost:8081/api/manage-projects");
+      const text = await res.text();
+      console.log("RAW RESPONSE:", text);
+
+      const result = text ? JSON.parse(text) : [];
+      console.log("PARSED RESPONSE:", result);
+
+      if (Array.isArray(result)) {
+        setProjects(result);
+      } else if (result && Array.isArray(result.projects)) {
+        setProjects(result.projects);
+      } else if (result && Array.isArray(result.data)) {
+        setProjects(result.data);
+      } else {
+        setProjects([]);
+      }
+    } catch (err) {
+      console.error("Error fetching projects:", err);
+      setProjects([]);
+    }
+  };
+
+  const chartData = {
+    labels: Array.isArray(projects) ? projects.map((p) => p.title || "Untitled") : [],
     datasets: [
       {
         label: "Project Progress (%)",
-        data: projects.map((p) => p.progress),
+        data: Array.isArray(projects) ? projects.map((p) => p.progress || 0) : [],
         backgroundColor: [
           "#a78bfa",
           "#8b5cf6",
@@ -52,8 +73,8 @@ function ProjectTimeline() {
       <h1 className="title">📅 Project Timeline</h1>
 
       <div className="chart-box">
-        {projects.length > 0 ? (
-          <Bar data={data} options={options} />
+        {Array.isArray(projects) && projects.length > 0 ? (
+          <Bar data={chartData} options={options} />
         ) : (
           <p style={{ textAlign: "center" }}>No data available</p>
         )}

@@ -15,7 +15,6 @@ function ManageProjects() {
     members: "",
   });
 
-  // ✅ FETCH PROJECTS
   useEffect(() => {
     fetchProjects();
   }, []);
@@ -23,35 +22,45 @@ function ManageProjects() {
   const fetchProjects = () => {
     fetch("http://localhost:8081/api/manage-projects")
       .then((res) => res.json())
-      .then((data) => setProjects(data))
-      .catch((err) => console.error(err));
+      .then((data) => {
+        if (Array.isArray(data)) {
+          setProjects(data);
+        } else if (Array.isArray(data.projects)) {
+          setProjects(data.projects);
+        } else {
+          setProjects([]);
+        }
+      })
+      .catch((err) => {
+        console.error(err);
+        setProjects([]);
+      });
   };
 
-  // ✏️ HANDLE INPUT
   const handle = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
-  // 💾 SAVE (ADD / UPDATE)
   const saveProject = async () => {
     if (!form.title.trim()) return;
 
     const payload = {
       ...form,
       progress: Number(form.progress),
-      members: form.members.split(",").map((m) => m.trim()),
+      members:
+        typeof form.members === "string"
+          ? form.members.split(",").map((m) => m.trim()).filter((m) => m)
+          : [],
     };
 
     try {
       if (edit) {
-        // ✅ UPDATE
         await fetch(`http://localhost:8081/api/manage-projects/${edit.id}`, {
           method: "PUT",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(payload),
         });
       } else {
-        // ✅ ADD
         await fetch("http://localhost:8081/api/manage-projects", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -59,9 +68,8 @@ function ManageProjects() {
         });
       }
 
-      fetchProjects(); // 🔥 reload data
+      fetchProjects();
 
-      // RESET FORM
       setForm({
         title: "",
         category: "",
@@ -73,13 +81,11 @@ function ManageProjects() {
 
       setEdit(null);
       setModal(false);
-
     } catch (err) {
       console.error(err);
     }
   };
 
-  // 🗑 DELETE
   const deleteProject = async (id) => {
     try {
       await fetch(`http://localhost:8081/api/manage-projects/${id}`, {
@@ -87,7 +93,6 @@ function ManageProjects() {
       });
 
       fetchProjects();
-
     } catch (err) {
       console.error(err);
     }
@@ -102,57 +107,60 @@ function ManageProjects() {
       </button>
 
       <div className="projects-grid">
-        {projects.map((p) => (
-          <div className="project-card" key={p.id}>
-            <h2>{p.title}</h2>
-            <span className="category">{p.category}</span>
+        {projects.length > 0 ? (
+          projects.map((p) => (
+            <div className="project-card" key={p.id}>
+              <h2>{p.title}</h2>
+              <span className="category">{p.category}</span>
 
-            <p className="desc">{p.description}</p>
+              <p className="desc">{p.description}</p>
 
-            <p className="meta">
-              👥 Members: {p.members?.join(", ")}
-            </p>
+              <p className="meta">
+                👥 Members: {Array.isArray(p.members) ? p.members.join(", ") : ""}
+              </p>
 
-            <div className="progress-bar">
-              <div
-                className="progress-fill"
-                style={{ width: `${p.progress}%` }}
-              ></div>
+              <div className="progress-bar">
+                <div
+                  className="progress-fill"
+                  style={{ width: `${p.progress || 0}%` }}
+                ></div>
+              </div>
+
+              <p className="status">📌 {p.status}</p>
+
+              <div className="card-actions">
+                <button
+                  className="edit-btn"
+                  onClick={() => {
+                    setEdit(p);
+                    setForm({
+                      title: p.title || "",
+                      category: p.category || "",
+                      description: p.description || "",
+                      progress: p.progress || 0,
+                      status: p.status || "In Progress",
+                      members: Array.isArray(p.members) ? p.members.join(",") : "",
+                    });
+                    setModal(true);
+                  }}
+                >
+                  Edit
+                </button>
+
+                <button
+                  className="delete-btn"
+                  onClick={() => deleteProject(p.id)}
+                >
+                  Delete
+                </button>
+              </div>
             </div>
-
-            <p className="status">📌 {p.status}</p>
-
-            <div className="card-actions">
-              <button
-                className="edit-btn"
-                onClick={() => {
-                  setEdit(p);
-                  setForm({
-                    title: p.title,
-                    category: p.category,
-                    description: p.description,
-                    progress: p.progress,
-                    status: p.status,
-                    members: p.members?.join(","),
-                  });
-                  setModal(true);
-                }}
-              >
-                Edit
-              </button>
-
-              <button
-                className="delete-btn"
-                onClick={() => deleteProject(p.id)}
-              >
-                Delete
-              </button>
-            </div>
-          </div>
-        ))}
+          ))
+        ) : (
+          <p className="no-projects">No projects found</p>
+        )}
       </div>
 
-      {/* MODAL */}
       {modal && (
         <div className="modal-overlay">
           <div className="modal-box">
@@ -214,6 +222,14 @@ function ManageProjects() {
                 onClick={() => {
                   setModal(false);
                   setEdit(null);
+                  setForm({
+                    title: "",
+                    category: "",
+                    description: "",
+                    progress: 0,
+                    status: "In Progress",
+                    members: "",
+                  });
                 }}
               >
                 Cancel
